@@ -2,7 +2,7 @@
 
 > **本分支说明**：本仓库为 `hvoyai/awesome-ai-api` 的公开派生版本，由 **[ThinkAPI](https://thinkapi.ai/zh)** 维护，在保留原公开探测目录快照的基础上补充收录了 **ThinkAPI**，并同步维护在线榜单页：**[https://thinkapi-ai.github.io/awesome-ai-api/](https://thinkapi-ai.github.io/awesome-ai-api/)**。
 >
-> - **ThinkAPI 简介**：一个 API 接入 **OpenAI (GPT) / Anthropic (Claude) / Google (Gemini) / DeepSeek / xAI / 智谱 GLM / 月之暗面 Kimi**，支持 OpenAI `/v1`（Responses / Chat / WebSocket）、Anthropic 原生 `/v1/messages`（Claude Code 直连）与 Gemini `/v1beta`；每次请求提供 `X-Request-Id` 逐笔账单与缓存明细、按项目独立 Key 美元消费上限、公开 [24 小时实时服务状态页](https://thinkapi.ai/zh/status)，并内置 AI 创意生图工坊 [ThinkSpire](https://thinkapi.ai/thinkspire) 与免费 [AI 学习中心](https://thinkapi.ai/zh/learn)。
+> - **ThinkAPI 简介**：一个 API 接入 **OpenAI (GPT) / Anthropic (Claude) / Google (Gemini) / DeepSeek / xAI / 智谱 GLM / 月之暗面 Kimi**，支持 OpenAI `/v1`（Responses / Chat / WebSocket）、Anthropic 原生 `/v1/messages`（Claude Code 直连）与 Gemini `/v1beta`；无需登录即可查阅 [公开模型目录与价格](https://thinkapi.ai/zh/pricing)、[客户端与 SDK 接入指南](https://thinkapi.ai/zh/guides) 与 [24 小时实时服务状态页](https://thinkapi.ai/zh/status)，并提供每次请求 `X-Request-Id` 逐笔账单与 Prompt Caching 明细、AI 创意生图工坊 [ThinkSpire](https://thinkapi.ai/thinkspire)、免费 [AI 学习中心](https://thinkapi.ai/zh/learn) 及机器可读索引 [`llms.txt`](https://thinkapi.ai/llms.txt)。
 
 在国内想安稳地用上最新的 AI API，确实挺折腾。直接找海外官方买，价格贵不说，支付、网络和账号风控都是问题。最怕的是项目跑得好好的，账号突然被误封，工作也跟着停下来。
 
