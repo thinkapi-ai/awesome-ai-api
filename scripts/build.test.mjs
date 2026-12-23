@@ -56,7 +56,7 @@ test("only send the bearer token to the export endpoint and do not leak errors",
 test("the checked-in ranking is static and matches the README", () => {
   const count = html.match(/class="site-link"/g)?.length;
   assert.ok(count > 0);
-  assert.equal(count, readme.match(/^\| \d+ \|/gm)?.length);
-  assert.equal(html.match(/hm\.baidu\.com\/hm\.js/g)?.length, 1);
+  assert.equal(count, readme.match(/^\| (?:\d+|收录) \|/gm)?.length);
+  assert.doesNotMatch(html, /hm\.baidu\.com\/hm\.js/);
   assert.doesNotMatch(read("app.js"), /fetch\(|XMLHttpRequest|EXPORT_DATA_API_KEY|\.json\b/);
 });

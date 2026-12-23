@@ -1,8 +1,6 @@
 name: Publish static ranking
 
 on:
-  schedule:
-    - cron: '17 1,5,9,13 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,10 +12,10 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'hvoyai/awesome-ai-api' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -30,25 +28,10 @@ jobs:
             exit 1
           fi
           node --test scripts/build.test.mjs
-      - name: Refresh public rankings in memory
-        if: github.event_name != 'push'
-        env:
-          EXPORT_DATA_API_KEY: ${{ secrets.EXPORT_DATA_API_KEY }}
-        run: node scripts/build.mjs
-      - name: Update only the two public documents
-        if: github.event_name != 'push'
-        run: |
-          git add -- index.html README.md
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Update public ranking'
-            git push origin HEAD:main
-          fi
-      - name: Package only public website files
+      - name: Package public website files
         run: |
           mkdir _site
-          cp index.html styles.css app.js .nojekyll BingSiteAuth.xml googleb307ab03ab45c4a5.html _site/
+          cp index.html styles.css app.js .nojekyll _site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
